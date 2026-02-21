@@ -17,6 +17,13 @@ enum Command: Equatable {
     case help
 }
 
+private enum CLIConstants {
+    static let defaultLocation = "Medford, OR"
+    static let defaultDays = 7
+    static let defaultHours = 24
+    static let maxForecastDays = 16
+}
+
 // MARK: - Geocoding
 
 struct GeocodingResult: Codable {
@@ -35,14 +42,18 @@ func geocode(location: String) throws -> GeocodingLocation {
     guard let encoded = location.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) else {
         throw OpenMeteoError(message: "Failed to encode location")
     }
+
     guard let url = URL(string: "https://geocoding-api.open-meteo.com/v1/search?name=\(encoded)&count=1&format=json") else {
         throw OpenMeteoError(message: "Failed to build URL")
     }
+
     let data = try Data(contentsOf: url)
     let result = try JSONDecoder().decode(GeocodingResult.self, from: data)
+
     guard let first = result.results?.first else {
         throw OpenMeteoError(message: "Location not found: \(location)")
     }
+
     return first
 }
 
@@ -55,7 +66,7 @@ struct WeatherResponse: Codable {
     let currentWeather: CurrentWeather?
     let hourly: HourlyData?
     let daily: DailyData?
-    
+
     enum CodingKeys: String, CodingKey {
         case latitude, longitude, elevation
         case currentWeather = "current_weather"
@@ -78,7 +89,7 @@ struct HourlyData: Codable {
     let precipitation: [Double]?
     let windspeed10m: [Double]?
     let weathercode: [Int]?
-    
+
     enum CodingKeys: String, CodingKey {
         case time
         case temperature2m = "temperature_2m"
@@ -99,7 +110,7 @@ struct DailyData: Codable {
     let sunset: [String]?
     let windspeed10mMax: [Double]?
     let uvindexMax: [Double]?
-    
+
     enum CodingKeys: String, CodingKey {
         case time
         case temperature2mMax = "temperature_2m_max"
@@ -113,24 +124,27 @@ struct DailyData: Codable {
 }
 
 func fetchWeather(lat: Double, lon: Double, current: Bool = false, hourly: [String]? = nil, daily: [String]? = nil, units: String = "imperial") throws -> WeatherResponse {
-    var components = URLComponents(string: "https://api.open-meteo.com/v1/forecast")!
+    guard var components = URLComponents(string: "https://api.open-meteo.com/v1/forecast") else {
+        throw OpenMeteoError(message: "Failed to build weather URL")
+    }
+
     var query: [String: String] = [
         "latitude": String(lat),
         "longitude": String(lon)
     ]
-    
+
     if current {
         query["current_weather"] = "true"
     }
-    
-    if let h = hourly, !h.isEmpty {
-        query["hourly"] = h.joined(separator: ",")
+
+    if let hourly, !hourly.isEmpty {
+        query["hourly"] = hourly.joined(separator: ",")
     }
-    
-    if let d = daily, !d.isEmpty {
-        query["daily"] = d.joined(separator: ",")
+
+    if let daily, !daily.isEmpty {
+        query["daily"] = daily.joined(separator: ",")
     }
-    
+
     if units == "imperial" {
         query["temperature_unit"] = "fahrenheit"
         query["wind_speed_unit"] = "mph"
@@ -138,10 +152,14 @@ func fetchWeather(lat: Double, lon: Double, current: Bool = false, hourly: [Stri
         query["temperature_unit"] = "celsius"
         query["wind_speed_unit"] = "kmh"
     }
-    
+
     components.queryItems = query.map { URLQueryItem(name: $0.key, value: $0.value) }
-    
-    let data = try Data(contentsOf: components.url!)
+
+    guard let url = components.url else {
+        throw OpenMeteoError(message: "Failed to build weather URL")
+    }
+
+    let data = try Data(contentsOf: url)
     return try JSONDecoder().decode(WeatherResponse.self, from: data)
 }
 
@@ -173,7 +191,7 @@ struct CurrentOutput: Codable {
     let location: String
     let data: CurrentData?
     let error: String?
-    
+
     struct CurrentData: Codable {
         let latitude: Double
         let longitude: Double
@@ -193,7 +211,7 @@ struct ForecastOutput: Codable {
     let location: String
     let data: [DayForecast]?
     let error: String?
-    
+
     struct DayForecast: Codable {
         let date: String
         let tempMax: Double
@@ -210,7 +228,7 @@ struct HourlyOutput: Codable {
     let location: String
     let data: [HourEntry]?
     let error: String?
-    
+
     struct HourEntry: Codable {
         let time: String
         let temperature: Double
@@ -220,19 +238,53 @@ struct HourlyOutput: Codable {
     }
 }
 
+private extension Array {
+    subscript(safe index: Int) -> Element? {
+        guard indices.contains(index) else { return nil }
+        return self[index]
+    }
+}
+
+private func temperatureUnitLabel(for units: String) -> String {
+    units == "imperial" ? "°F" : "°C"
+}
+
+private func windSpeedUnitLabel(for units: String) -> String {
+    units == "imperial" ? "mph" : "kmh"
+}
+
+private func normalizedUnits(_ units: String) throws -> String {
+    let normalized = units.lowercased()
+    guard normalized == "imperial" || normalized == "metric" else {
+        throw OpenMeteoError(message: "Invalid units: \(units). Use imperial or metric.")
+    }
+    return normalized
+}
+
+private func jsonEncoder() -> JSONEncoder {
+    let encoder = JSONEncoder()
+    encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
+    return encoder
+}
+
+private func printJSON<T: Encodable>(_ value: T) throws {
+    let data = try jsonEncoder().encode(value)
+    guard let text = String(data: data, encoding: .utf8) else {
+        throw OpenMeteoError(message: "Failed to encode JSON output")
+    }
+    print(text)
+}
+
 // MARK: - Commands
 
 func commandCurrent(locationName: String, units: String) throws -> CurrentOutput {
     let loc = try geocode(location: locationName)
     let weather = try fetchWeather(lat: loc.latitude, lon: loc.longitude, current: true, units: units)
-    
+
     guard let current = weather.currentWeather else {
         return CurrentOutput(ok: false, location: loc.name, data: nil, error: "No current weather data")
     }
-    
-    let unitLabel = units == "imperial" ? "°F" : "°C"
-    let speedLabel = units == "imperial" ? "mph" : "kmh"
-    
+
     return CurrentOutput(
         ok: true,
         location: loc.name,
@@ -241,9 +293,9 @@ func commandCurrent(locationName: String, units: String) throws -> CurrentOutput
             longitude: loc.longitude,
             time: current.time,
             temperature: current.temperature,
-            temperatureUnit: unitLabel,
+            temperatureUnit: temperatureUnitLabel(for: units),
             windSpeed: current.windspeed,
-            windSpeedUnit: speedLabel,
+            windSpeedUnit: windSpeedUnitLabel(for: units),
             windDirection: current.winddirection,
             weatherCode: current.weathercode,
             condition: weatherCodeToCondition(current.weathercode)
@@ -256,29 +308,29 @@ func commandForecast(locationName: String, units: String, days: Int) throws -> F
     let loc = try geocode(location: locationName)
     let dailyVars = ["temperature_2m_max", "temperature_2m_min", "precipitation_sum", "weather_code", "sunrise", "sunset", "wind_speed_10m_max", "uv_index_max"]
     let weather = try fetchWeather(lat: loc.latitude, lon: loc.longitude, daily: dailyVars, units: units)
-    
+
     guard let daily = weather.daily else {
         return ForecastOutput(ok: false, location: loc.name, data: nil, error: "No forecast data")
     }
-    
-    let unitLabel = units == "imperial" ? "°F" : "°C"
-    
-    var forecasts: [ForecastOutput.DayForecast] = []
+
     let limit = min(days, daily.time.count)
-    
-    for i in 0..<limit {
-        let code = daily.weathercode?[i] ?? 0
-        forecasts.append(ForecastOutput.DayForecast(
-            date: daily.time[i],
-            tempMax: daily.temperature2mMax?[i] ?? 0,
-            tempMin: daily.temperature2mMin?[i] ?? 0,
-            temperatureUnit: unitLabel,
-            precipitationSum: daily.precipitationSum?[i],
-            weatherCode: code,
-            condition: weatherCodeToCondition(code)
-        ))
+    var forecasts: [ForecastOutput.DayForecast] = []
+
+    for index in 0..<limit {
+        let code = daily.weathercode?[safe: index] ?? 0
+        forecasts.append(
+            ForecastOutput.DayForecast(
+                date: daily.time[index],
+                tempMax: daily.temperature2mMax?[safe: index] ?? 0,
+                tempMin: daily.temperature2mMin?[safe: index] ?? 0,
+                temperatureUnit: temperatureUnitLabel(for: units),
+                precipitationSum: daily.precipitationSum?[safe: index],
+                weatherCode: code,
+                condition: weatherCodeToCondition(code)
+            )
+        )
     }
-    
+
     return ForecastOutput(ok: true, location: loc.name, data: forecasts, error: nil)
 }
 
@@ -286,87 +338,171 @@ func commandHourly(locationName: String, units: String, hours: Int) throws -> Ho
     let loc = try geocode(location: locationName)
     let hourlyVars = ["temperature_2m", "weather_code"]
     let weather = try fetchWeather(lat: loc.latitude, lon: loc.longitude, hourly: hourlyVars, units: units)
-    
+
     guard let hourly = weather.hourly else {
         return HourlyOutput(ok: false, location: loc.name, data: nil, error: "No hourly data")
     }
-    
-    let unitLabel = units == "imperial" ? "°F" : "°C"
-    
-    var entries: [HourlyOutput.HourEntry] = []
+
     let limit = min(hours, hourly.time.count)
-    
-    for i in 0..<limit {
-        let code = hourly.weathercode?[i] ?? 0
-        entries.append(HourlyOutput.HourEntry(
-            time: hourly.time[i],
-            temperature: hourly.temperature2m?[i] ?? 0,
-            temperatureUnit: unitLabel,
-            weatherCode: code,
-            condition: weatherCodeToCondition(code)
-        ))
+    var entries: [HourlyOutput.HourEntry] = []
+
+    for index in 0..<limit {
+        let code = hourly.weathercode?[safe: index] ?? 0
+        entries.append(
+            HourlyOutput.HourEntry(
+                time: hourly.time[index],
+                temperature: hourly.temperature2m?[safe: index] ?? 0,
+                temperatureUnit: temperatureUnitLabel(for: units),
+                weatherCode: code,
+                condition: weatherCodeToCondition(code)
+            )
+        )
     }
-    
+
     return HourlyOutput(ok: true, location: loc.name, data: entries, error: nil)
 }
 
 // MARK: - Parsing
 
-func parseArgs(_ args: [String]) -> Command {
-    var location: String? = nil
-    var units: String? = nil
-    var days: Int? = nil
-    var hours: Int? = nil
-    var command: String? = nil
-    
-    // First pass: collect options
-    var i = 0
-    while i < args.count {
-        let arg = args[i]
-        if !arg.hasPrefix("-") && command == nil {
-            command = arg
-        } else if arg == "--location" && i + 1 < args.count {
-            location = args[i + 1]
-            i += 1
-        } else if arg == "--units" && i + 1 < args.count {
-            units = args[i + 1]
-            i += 1
-        } else if arg == "--days" && i + 1 < args.count {
-            days = Int(args[i + 1])
-            i += 1
-        } else if arg == "--hours" && i + 1 < args.count {
-            hours = Int(args[i + 1])
-            i += 1
-        }
-        i += 1
+private struct ParsedOptions {
+    var location: String?
+    var units: String?
+    var days: Int?
+    var hours: Int?
+    var positionals: [String] = []
+}
+
+private func requireValue(_ args: [String], at index: Int, flag: String) throws -> String {
+    guard index + 1 < args.count else {
+        throw OpenMeteoError(message: "Missing value for \(flag)")
     }
-    
-    // Second pass: determine command
-    guard let cmd = command else { return .help }
-    
-    switch cmd {
+    return args[index + 1]
+}
+
+private func parsePositiveInt(_ value: String, flag: String, max: Int? = nil) throws -> Int {
+    guard let intValue = Int(value), intValue > 0 else {
+        throw OpenMeteoError(message: "Invalid value for \(flag): \(value)")
+    }
+
+    if let max, intValue > max {
+        throw OpenMeteoError(message: "\(flag) cannot be greater than \(max)")
+    }
+
+    return intValue
+}
+
+private func parseOptions(_ args: [String]) throws -> ParsedOptions {
+    var options = ParsedOptions()
+    var index = 0
+
+    while index < args.count {
+        let arg = args[index]
+        switch arg {
+        case "--location":
+            options.location = try requireValue(args, at: index, flag: "--location")
+            index += 2
+        case "--units":
+            let value = try requireValue(args, at: index, flag: "--units")
+            options.units = try normalizedUnits(value)
+            index += 2
+        case "--days":
+            let value = try requireValue(args, at: index, flag: "--days")
+            options.days = try parsePositiveInt(value, flag: "--days", max: CLIConstants.maxForecastDays)
+            index += 2
+        case "--hours":
+            let value = try requireValue(args, at: index, flag: "--hours")
+            options.hours = try parsePositiveInt(value, flag: "--hours")
+            index += 2
+        case "-h", "--help":
+            return ParsedOptions(positionals: ["help"])
+        default:
+            if arg.hasPrefix("-") {
+                throw OpenMeteoError(message: "Unknown option: \(arg)")
+            }
+            options.positionals.append(arg)
+            index += 1
+        }
+    }
+
+    return options
+}
+
+func parseArgs(_ args: [String]) throws -> Command {
+    guard let command = args.first else {
+        return .help
+    }
+
+    if ["help", "-h", "--help"].contains(command) {
+        return .help
+    }
+
+    if command.hasPrefix("-") {
+        throw OpenMeteoError(message: "Missing command")
+    }
+
+    let options = try parseOptions(Array(args.dropFirst()))
+
+    if options.positionals.first == "help" {
+        return .help
+    }
+
+    switch command {
     case "current":
-        return .current(location: location, units: units)
+        if !options.positionals.isEmpty {
+            throw OpenMeteoError(message: "Unexpected argument for current: \(options.positionals.joined(separator: " "))")
+        }
+        return .current(location: options.location, units: options.units)
+
     case "forecast":
-        return .forecast(days: days ?? 7, location: location, units: units)
+        if !options.positionals.isEmpty {
+            throw OpenMeteoError(message: "Unexpected argument for forecast: \(options.positionals.joined(separator: " "))")
+        }
+        return .forecast(days: options.days ?? CLIConstants.defaultDays, location: options.location, units: options.units)
+
     case "hourly":
-        return .hourly(hours: hours ?? 24, location: location, units: units)
-    case "config", "set-location":
-        if let loc = location { return .configSetLocation(loc) }
-        return .help
-    case "help", "-h", "--help":
-        return .help
+        if !options.positionals.isEmpty {
+            throw OpenMeteoError(message: "Unexpected argument for hourly: \(options.positionals.joined(separator: " "))")
+        }
+        return .hourly(hours: options.hours ?? CLIConstants.defaultHours, location: options.location, units: options.units)
+
+    case "config":
+        guard let subcommand = options.positionals.first else {
+            throw OpenMeteoError(message: "Missing config subcommand")
+        }
+        guard subcommand == "set-location" else {
+            throw OpenMeteoError(message: "Unknown config subcommand: \(subcommand)")
+        }
+
+        let positionalLocation = options.positionals.dropFirst().joined(separator: " ")
+        guard let location = options.location ?? (positionalLocation.isEmpty ? nil : positionalLocation) else {
+            throw OpenMeteoError(message: "Missing location for config set-location")
+        }
+
+        return .configSetLocation(location)
+
+    case "set-location":
+        let positionalLocation = options.positionals.joined(separator: " ")
+        guard let location = options.location ?? (positionalLocation.isEmpty ? nil : positionalLocation) else {
+            throw OpenMeteoError(message: "Missing location for set-location")
+        }
+
+        return .configSetLocation(location)
+
     default:
-        return .help
+        throw OpenMeteoError(message: "Unknown command: \(command)")
     }
 }
 
 // MARK: - Main
 
+private func resolvedLocation(cliLocation: String?, config: Config) -> String {
+    cliLocation ?? config.defaultLocation ?? CLIConstants.defaultLocation
+}
+
 func runCLI(_ args: [String]) throws {
-    let command = parseArgs(args)
+    let command = try parseArgs(args)
     let config = loadConfig()
-    
+
     switch command {
     case .help:
         print("""
@@ -381,43 +517,42 @@ USAGE:
 
 OPTIONS:
   --location PLACE   Location name (e.g., "Medford, OR")
-  --units           imperial or metric (default: imperial)
-  --days N          Forecast days (default: 7, max: 16)
-  --hours N         Hourly hours (default: 24)
+  --units            imperial or metric (default: imperial)
+  --days N           Forecast days (default: 7, max: 16)
+  --hours N          Hourly hours (default: 24)
 
 OUTPUT: JSON (optimized for agent pipelines)
 """)
-        
+
     case .configSetLocation(let location):
-        var newConfig = config
-        newConfig.defaultLocation = location
-        saveConfig(newConfig)
+        var updated = config
+        updated.defaultLocation = location
+        try saveConfig(updated)
         print("Saved default location: \(location)")
-        
-    case .current(let loc, let unit):
-        let location = loc ?? config.defaultLocation ?? "Medford, OR"
-        let u = unit ?? config.units
-        let result = try commandCurrent(locationName: location, units: u)
-        let encoder = JSONEncoder()
-        encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
-        print(String(data: try encoder.encode(result), encoding: .utf8)!)
-        
-    case .forecast(let d, let loc, let unit):
-        let location = loc ?? config.defaultLocation ?? "Medford, OR"
-        let u = unit ?? config.units
-        let result = try commandForecast(locationName: location, units: u, days: d ?? 7)
-        let encoder = JSONEncoder()
-        encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
-        print(String(data: try encoder.encode(result), encoding: .utf8)!)
-        
-    case .hourly(let h, let loc, let unit):
-        let location = loc ?? config.defaultLocation ?? "Medford, OR"
-        let u = unit ?? config.units
-        let result = try commandHourly(locationName: location, units: u, hours: h ?? 24)
-        let encoder = JSONEncoder()
-        encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
-        print(String(data: try encoder.encode(result), encoding: .utf8)!)
+
+    case .current(let cliLocation, let cliUnits):
+        let location = resolvedLocation(cliLocation: cliLocation, config: config)
+        let units = try normalizedUnits(cliUnits ?? config.units)
+        let result = try commandCurrent(locationName: location, units: units)
+        try printJSON(result)
+
+    case .forecast(let cliDays, let cliLocation, let cliUnits):
+        let location = resolvedLocation(cliLocation: cliLocation, config: config)
+        let units = try normalizedUnits(cliUnits ?? config.units)
+        let result = try commandForecast(locationName: location, units: units, days: cliDays ?? CLIConstants.defaultDays)
+        try printJSON(result)
+
+    case .hourly(let cliHours, let cliLocation, let cliUnits):
+        let location = resolvedLocation(cliLocation: cliLocation, config: config)
+        let units = try normalizedUnits(cliUnits ?? config.units)
+        let result = try commandHourly(locationName: location, units: units, hours: cliHours ?? CLIConstants.defaultHours)
+        try printJSON(result)
     }
+}
+
+private struct ErrorOutput: Codable {
+    let ok: Bool
+    let error: String
 }
 
 // Entry point
@@ -425,6 +560,11 @@ let args = Array(CommandLine.arguments.dropFirst())
 do {
     try runCLI(args)
 } catch {
-    print("{\"ok\": false, \"error\": \"\(error.localizedDescription)\"}")
+    if let data = try? jsonEncoder().encode(ErrorOutput(ok: false, error: error.localizedDescription)),
+       let text = String(data: data, encoding: .utf8) {
+        print(text)
+    } else {
+        print("{\"ok\": false, \"error\": \"Unexpected error\"}")
+    }
     Foundation.exit(1)
 }
