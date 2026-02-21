@@ -1,0 +1,741 @@
+{
+  "builtTestProducts" : [
+    {
+      "binaryPath" : "/Users/norm/Developer/openmeteo/.build/arm64-apple-macosx/release/openmeteoPackageTests.xctest/Contents/MacOS/openmeteoPackageTests",
+      "packagePath" : "/Users/norm/Developer/openmeteo",
+      "productName" : "openmeteoPackageTests"
+    }
+  ],
+  "copyCommands" : {
+
+  },
+  "explicitTargetDependencyImportCheckingMode" : {
+    "none" : {
+
+    }
+  },
+  "generatedSourceTargetSet" : [
+
+  ],
+  "pluginDescriptions" : [
+
+  ],
+  "swiftCommands" : {
+    "C.openmeteo-arm64-apple-macosx26.0-release.module" : {
+      "executable" : "/Applications/Xcode-26.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+      "fileList" : "/Users/norm/Developer/openmeteo/.build/arm64-apple-macosx/release/openmeteo.build/sources",
+      "importPath" : "/Users/norm/Developer/openmeteo/.build/arm64-apple-macosx/release/Modules",
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/norm/Developer/openmeteo/Sources/openmeteo/Config.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/norm/Developer/openmeteo/Sources/openmeteo/main.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/norm/Developer/openmeteo/.build/arm64-apple-macosx/release/swift-version--FE76C4972A19952.txt"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/norm/Developer/openmeteo/.build/arm64-apple-macosx/release/openmeteo.build/sources"
+        }
+      ],
+      "isLibrary" : false,
+      "moduleName" : "openmeteo",
+      "moduleOutputPath" : "/Users/norm/Developer/openmeteo/.build/arm64-apple-macosx/release/Modules/openmeteo.swiftmodule",
+      "objects" : [
+        "/Users/norm/Developer/openmeteo/.build/arm64-apple-macosx/release/openmeteo.build/Config.swift.o",
+        "/Users/norm/Developer/openmeteo/.build/arm64-apple-macosx/release/openmeteo.build/main.swift.o"
+      ],
+      "otherArguments" : [
+        "-target",
+        "arm64-apple-macosx13.0",
+        "-whole-module-optimization",
+        "-num-threads",
+        "8",
+        "-serialize-diagnostics",
+        "-O",
+        "-j8",
+        "-DSWIFT_PACKAGE",
+        "-DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE",
+        "-module-cache-path",
+        "/Users/norm/Developer/openmeteo/.build/arm64-apple-macosx/release/ModuleCache",
+        "-parseable-output",
+        "-Xfrontend",
+        "-entry-point-function-name",
+        "-Xfrontend",
+        "openmeteo_main",
+        "-swift-version",
+        "5",
+        "-plugin-path",
+        "/Applications/Xcode-26.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing",
+        "-sdk",
+        "/Applications/Xcode-26.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk",
+        "-F",
+        "/Applications/Xcode-26.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+        "-F",
+        "/Applications/Xcode-26.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
+        "-I",
+        "/Applications/Xcode-26.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+        "-L",
+        "/Applications/Xcode-26.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+        "-g",
+        "-Xcc",
+        "-isysroot",
+        "-Xcc",
+        "/Applications/Xcode-26.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk",
+        "-Xcc",
+        "-F",
+        "-Xcc",
+        "/Applications/Xcode-26.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+        "-Xcc",
+        "-F",
+        "-Xcc",
+        "/Applications/Xcode-26.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
+        "-Xcc",
+        "-fPIC",
+        "-Xcc",
+        "-g",
+        "-package-name",
+        "openmeteo"
+      ],
+      "outputFileMapPath" : "/Users/norm/Developer/openmeteo/.build/arm64-apple-macosx/release/openmeteo.build/output-file-map.json",
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/norm/Developer/openmeteo/.build/arm64-apple-macosx/release/openmeteo.build/Config.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/norm/Developer/openmeteo/.build/arm64-apple-macosx/release/openmeteo.build/main.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/norm/Developer/openmeteo/.build/arm64-apple-macosx/release/Modules/openmeteo.swiftmodule"
+        }
+      ],
+      "prepareForIndexing" : false,
+      "sources" : [
+        "/Users/norm/Developer/openmeteo/Sources/openmeteo/Config.swift",
+        "/Users/norm/Developer/openmeteo/Sources/openmeteo/main.swift"
+      ],
+      "tempsPath" : "/Users/norm/Developer/openmeteo/.build/arm64-apple-macosx/release/openmeteo.build",
+      "wholeModuleOptimization" : true
+    },
+    "C.openmeteoPackageTests-arm64-apple-macosx26.0-release.module" : {
+      "executable" : "/Applications/Xcode-26.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+      "fileList" : "/Users/norm/Developer/openmeteo/.build/arm64-apple-macosx/release/openmeteoPackageTests.build/sources",
+      "importPath" : "/Users/norm/Developer/openmeteo/.build/arm64-apple-macosx/release/Modules",
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/norm/Developer/openmeteo/.build/arm64-apple-macosx/release/openmeteoPackageTests.derived/runner.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/norm/Developer/openmeteo/.build/arm64-apple-macosx/release/swift-version--FE76C4972A19952.txt"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/norm/Developer/openmeteo/.build/arm64-apple-macosx/release/Modules/openmeteotests.swiftmodule"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/norm/Developer/openmeteo/.build/arm64-apple-macosx/release/openmeteoPackageTests.build/sources"
+        }
+      ],
+      "isLibrary" : true,
+      "moduleName" : "openmeteoPackageTests",
+      "moduleOutputPath" : "/Users/norm/Developer/openmeteo/.build/arm64-apple-macosx/release/Modules/openmeteoPackageTests.swiftmodule",
+      "objects" : [
+        "/Users/norm/Developer/openmeteo/.build/arm64-apple-macosx/release/openmeteoPackageTests.build/runner.swift.o"
+      ],
+      "otherArguments" : [
+        "-target",
+        "arm64-apple-macosx13.0",
+        "-whole-module-optimization",
+        "-num-threads",
+        "8",
+        "-serialize-diagnostics",
+        "-O",
+        "-enable-testing",
+        "-Xfrontend",
+        "-enable-cross-import-overlays",
+        "-j8",
+        "-DSWIFT_PACKAGE",
+        "-DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE",
+        "-module-cache-path",
+        "/Users/norm/Developer/openmeteo/.build/arm64-apple-macosx/release/ModuleCache",
+        "-parseable-output",
+        "-parse-as-library",
+        "-emit-objc-header",
+        "-emit-objc-header-path",
+        "/Users/norm/Developer/openmeteo/.build/arm64-apple-macosx/release/openmeteoPackageTests.build/include/openmeteoPackageTests-Swift.h",
+        "-plugin-path",
+        "/Applications/Xcode-26.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing",
+        "-sdk",
+        "/Applications/Xcode-26.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk",
+        "-F",
+        "/Applications/Xcode-26.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+        "-F",
+        "/Applications/Xcode-26.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
+        "-I",
+        "/Applications/Xcode-26.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+        "-L",
+        "/Applications/Xcode-26.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+        "-g",
+        "-Xcc",
+        "-isysroot",
+        "-Xcc",
+        "/Applications/Xcode-26.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk",
+        "-Xcc",
+        "-F",
+        "-Xcc",
+        "/Applications/Xcode-26.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+        "-Xcc",
+        "-F",
+        "-Xcc",
+        "/Applications/Xcode-26.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
+        "-Xcc",
+        "-fPIC",
+        "-Xcc",
+        "-g",
+        "-package-name",
+        "openmeteo"
+      ],
+      "outputFileMapPath" : "/Users/norm/Developer/openmeteo/.build/arm64-apple-macosx/release/openmeteoPackageTests.build/output-file-map.json",
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/norm/Developer/openmeteo/.build/arm64-apple-macosx/release/openmeteoPackageTests.build/runner.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/norm/Developer/openmeteo/.build/arm64-apple-macosx/release/Modules/openmeteoPackageTests.swiftmodule"
+        }
+      ],
+      "prepareForIndexing" : false,
+      "sources" : [
+        "/Users/norm/Developer/openmeteo/.build/arm64-apple-macosx/release/openmeteoPackageTests.derived/runner.swift"
+      ],
+      "tempsPath" : "/Users/norm/Developer/openmeteo/.build/arm64-apple-macosx/release/openmeteoPackageTests.build",
+      "wholeModuleOptimization" : true
+    },
+    "C.openmeteotests-arm64-apple-macosx26.0-release.module" : {
+      "executable" : "/Applications/Xcode-26.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+      "fileList" : "/Users/norm/Developer/openmeteo/.build/arm64-apple-macosx/release/openmeteotests.build/sources",
+      "importPath" : "/Users/norm/Developer/openmeteo/.build/arm64-apple-macosx/release/Modules",
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/norm/Developer/openmeteo/Tests/openmeteotests/ArgParsingTests.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/norm/Developer/openmeteo/Tests/openmeteotests/ConfigTests.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/norm/Developer/openmeteo/Tests/openmeteotests/GeocoderTests.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/norm/Developer/openmeteo/Tests/openmeteotests/WeatherCodeTests.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/norm/Developer/openmeteo/Tests/openmeteotests/WeatherFormatterTests.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/norm/Developer/openmeteo/.build/arm64-apple-macosx/release/swift-version--FE76C4972A19952.txt"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/norm/Developer/openmeteo/.build/arm64-apple-macosx/release/openmeteo"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/norm/Developer/openmeteo/.build/arm64-apple-macosx/release/openmeteotests.build/sources"
+        }
+      ],
+      "isLibrary" : true,
+      "moduleName" : "openmeteotests",
+      "moduleOutputPath" : "/Users/norm/Developer/openmeteo/.build/arm64-apple-macosx/release/Modules/openmeteotests.swiftmodule",
+      "objects" : [
+        "/Users/norm/Developer/openmeteo/.build/arm64-apple-macosx/release/openmeteotests.build/ArgParsingTests.swift.o",
+        "/Users/norm/Developer/openmeteo/.build/arm64-apple-macosx/release/openmeteotests.build/ConfigTests.swift.o",
+        "/Users/norm/Developer/openmeteo/.build/arm64-apple-macosx/release/openmeteotests.build/GeocoderTests.swift.o",
+        "/Users/norm/Developer/openmeteo/.build/arm64-apple-macosx/release/openmeteotests.build/WeatherCodeTests.swift.o",
+        "/Users/norm/Developer/openmeteo/.build/arm64-apple-macosx/release/openmeteotests.build/WeatherFormatterTests.swift.o"
+      ],
+      "otherArguments" : [
+        "-target",
+        "arm64-apple-macosx14.0",
+        "-whole-module-optimization",
+        "-num-threads",
+        "8",
+        "-serialize-diagnostics",
+        "-index-store-path",
+        "/Users/norm/Developer/openmeteo/.build/arm64-apple-macosx/release/index/store",
+        "-O",
+        "-enable-testing",
+        "-Xfrontend",
+        "-enable-cross-import-overlays",
+        "-j8",
+        "-DSWIFT_PACKAGE",
+        "-DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE",
+        "-module-cache-path",
+        "/Users/norm/Developer/openmeteo/.build/arm64-apple-macosx/release/ModuleCache",
+        "-parseable-output",
+        "-parse-as-library",
+        "-swift-version",
+        "5",
+        "-plugin-path",
+        "/Applications/Xcode-26.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing",
+        "-sdk",
+        "/Applications/Xcode-26.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk",
+        "-F",
+        "/Applications/Xcode-26.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+        "-F",
+        "/Applications/Xcode-26.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
+        "-I",
+        "/Applications/Xcode-26.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+        "-L",
+        "/Applications/Xcode-26.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+        "-g",
+        "-Xcc",
+        "-isysroot",
+        "-Xcc",
+        "/Applications/Xcode-26.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk",
+        "-Xcc",
+        "-F",
+        "-Xcc",
+        "/Applications/Xcode-26.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+        "-Xcc",
+        "-F",
+        "-Xcc",
+        "/Applications/Xcode-26.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
+        "-Xcc",
+        "-fPIC",
+        "-Xcc",
+        "-g",
+        "-package-name",
+        "openmeteo"
+      ],
+      "outputFileMapPath" : "/Users/norm/Developer/openmeteo/.build/arm64-apple-macosx/release/openmeteotests.build/output-file-map.json",
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/norm/Developer/openmeteo/.build/arm64-apple-macosx/release/openmeteotests.build/ArgParsingTests.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/norm/Developer/openmeteo/.build/arm64-apple-macosx/release/openmeteotests.build/ConfigTests.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/norm/Developer/openmeteo/.build/arm64-apple-macosx/release/openmeteotests.build/GeocoderTests.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/norm/Developer/openmeteo/.build/arm64-apple-macosx/release/openmeteotests.build/WeatherCodeTests.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/norm/Developer/openmeteo/.build/arm64-apple-macosx/release/openmeteotests.build/WeatherFormatterTests.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/norm/Developer/openmeteo/.build/arm64-apple-macosx/release/Modules/openmeteotests.swiftmodule"
+        }
+      ],
+      "prepareForIndexing" : false,
+      "sources" : [
+        "/Users/norm/Developer/openmeteo/Tests/openmeteotests/ArgParsingTests.swift",
+        "/Users/norm/Developer/openmeteo/Tests/openmeteotests/ConfigTests.swift",
+        "/Users/norm/Developer/openmeteo/Tests/openmeteotests/GeocoderTests.swift",
+        "/Users/norm/Developer/openmeteo/Tests/openmeteotests/WeatherCodeTests.swift",
+        "/Users/norm/Developer/openmeteo/Tests/openmeteotests/WeatherFormatterTests.swift"
+      ],
+      "tempsPath" : "/Users/norm/Developer/openmeteo/.build/arm64-apple-macosx/release/openmeteotests.build",
+      "wholeModuleOptimization" : true
+    }
+  },
+  "swiftFrontendCommands" : {
+
+  },
+  "swiftTargetScanArgs" : {
+    "openmeteo" : [
+      "/Applications/Xcode-26.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+      "-module-name",
+      "openmeteo",
+      "-package-name",
+      "openmeteo",
+      "-c",
+      "/Users/norm/Developer/openmeteo/Sources/openmeteo/Config.swift",
+      "/Users/norm/Developer/openmeteo/Sources/openmeteo/main.swift",
+      "-I",
+      "/Users/norm/Developer/openmeteo/.build/arm64-apple-macosx/release/Modules",
+      "-target",
+      "arm64-apple-macosx13.0",
+      "-whole-module-optimization",
+      "-num-threads",
+      "8",
+      "-serialize-diagnostics",
+      "-O",
+      "-j8",
+      "-DSWIFT_PACKAGE",
+      "-DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE",
+      "-module-cache-path",
+      "/Users/norm/Developer/openmeteo/.build/arm64-apple-macosx/release/ModuleCache",
+      "-parseable-output",
+      "-Xfrontend",
+      "-entry-point-function-name",
+      "-Xfrontend",
+      "openmeteo_main",
+      "-swift-version",
+      "5",
+      "-plugin-path",
+      "/Applications/Xcode-26.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing",
+      "-sdk",
+      "/Applications/Xcode-26.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk",
+      "-F",
+      "/Applications/Xcode-26.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+      "-F",
+      "/Applications/Xcode-26.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
+      "-I",
+      "/Applications/Xcode-26.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+      "-L",
+      "/Applications/Xcode-26.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+      "-g",
+      "-Xcc",
+      "-isysroot",
+      "-Xcc",
+      "/Applications/Xcode-26.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk",
+      "-Xcc",
+      "-F",
+      "-Xcc",
+      "/Applications/Xcode-26.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+      "-Xcc",
+      "-F",
+      "-Xcc",
+      "/Applications/Xcode-26.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
+      "-Xcc",
+      "-fPIC",
+      "-Xcc",
+      "-g",
+      "-package-name",
+      "openmeteo",
+      "-driver-use-frontend-path",
+      "/Applications/Xcode-26.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc"
+    ],
+    "openmeteoPackageTests" : [
+      "/Applications/Xcode-26.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+      "-module-name",
+      "openmeteoPackageTests",
+      "-package-name",
+      "openmeteo",
+      "-c",
+      "/Users/norm/Developer/openmeteo/.build/arm64-apple-macosx/release/openmeteoPackageTests.derived/runner.swift",
+      "-I",
+      "/Users/norm/Developer/openmeteo/.build/arm64-apple-macosx/release/Modules",
+      "-target",
+      "arm64-apple-macosx13.0",
+      "-whole-module-optimization",
+      "-num-threads",
+      "8",
+      "-serialize-diagnostics",
+      "-O",
+      "-enable-testing",
+      "-Xfrontend",
+      "-enable-cross-import-overlays",
+      "-j8",
+      "-DSWIFT_PACKAGE",
+      "-DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE",
+      "-module-cache-path",
+      "/Users/norm/Developer/openmeteo/.build/arm64-apple-macosx/release/ModuleCache",
+      "-parseable-output",
+      "-parse-as-library",
+      "-emit-objc-header",
+      "-emit-objc-header-path",
+      "/Users/norm/Developer/openmeteo/.build/arm64-apple-macosx/release/openmeteoPackageTests.build/include/openmeteoPackageTests-Swift.h",
+      "-plugin-path",
+      "/Applications/Xcode-26.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing",
+      "-sdk",
+      "/Applications/Xcode-26.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk",
+      "-F",
+      "/Applications/Xcode-26.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+      "-F",
+      "/Applications/Xcode-26.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
+      "-I",
+      "/Applications/Xcode-26.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+      "-L",
+      "/Applications/Xcode-26.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+      "-g",
+      "-Xcc",
+      "-isysroot",
+      "-Xcc",
+      "/Applications/Xcode-26.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk",
+      "-Xcc",
+      "-F",
+      "-Xcc",
+      "/Applications/Xcode-26.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+      "-Xcc",
+      "-F",
+      "-Xcc",
+      "/Applications/Xcode-26.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
+      "-Xcc",
+      "-fPIC",
+      "-Xcc",
+      "-g",
+      "-package-name",
+      "openmeteo",
+      "-driver-use-frontend-path",
+      "/Applications/Xcode-26.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc"
+    ],
+    "openmeteotests" : [
+      "/Applications/Xcode-26.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+      "-module-name",
+      "openmeteotests",
+      "-package-name",
+      "openmeteo",
+      "-c",
+      "/Users/norm/Developer/openmeteo/Tests/openmeteotests/ArgParsingTests.swift",
+      "/Users/norm/Developer/openmeteo/Tests/openmeteotests/ConfigTests.swift",
+      "/Users/norm/Developer/openmeteo/Tests/openmeteotests/GeocoderTests.swift",
+      "/Users/norm/Developer/openmeteo/Tests/openmeteotests/WeatherCodeTests.swift",
+      "/Users/norm/Developer/openmeteo/Tests/openmeteotests/WeatherFormatterTests.swift",
+      "-I",
+      "/Users/norm/Developer/openmeteo/.build/arm64-apple-macosx/release/Modules",
+      "-target",
+      "arm64-apple-macosx14.0",
+      "-whole-module-optimization",
+      "-num-threads",
+      "8",
+      "-serialize-diagnostics",
+      "-index-store-path",
+      "/Users/norm/Developer/openmeteo/.build/arm64-apple-macosx/release/index/store",
+      "-O",
+      "-enable-testing",
+      "-Xfrontend",
+      "-enable-cross-import-overlays",
+      "-j8",
+      "-DSWIFT_PACKAGE",
+      "-DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE",
+      "-module-cache-path",
+      "/Users/norm/Developer/openmeteo/.build/arm64-apple-macosx/release/ModuleCache",
+      "-parseable-output",
+      "-parse-as-library",
+      "-swift-version",
+      "5",
+      "-plugin-path",
+      "/Applications/Xcode-26.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing",
+      "-sdk",
+      "/Applications/Xcode-26.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk",
+      "-F",
+      "/Applications/Xcode-26.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+      "-F",
+      "/Applications/Xcode-26.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
+      "-I",
+      "/Applications/Xcode-26.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+      "-L",
+      "/Applications/Xcode-26.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+      "-g",
+      "-Xcc",
+      "-isysroot",
+      "-Xcc",
+      "/Applications/Xcode-26.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk",
+      "-Xcc",
+      "-F",
+      "-Xcc",
+      "/Applications/Xcode-26.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+      "-Xcc",
+      "-F",
+      "-Xcc",
+      "/Applications/Xcode-26.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
+      "-Xcc",
+      "-fPIC",
+      "-Xcc",
+      "-g",
+      "-package-name",
+      "openmeteo",
+      "-driver-use-frontend-path",
+      "/Applications/Xcode-26.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc"
+    ]
+  },
+  "targetDependencyMap" : {
+    "openmeteo" : [
+
+    ],
+    "openmeteoPackageTests" : [
+      "openmeteotests",
+      "openmeteo"
+    ],
+    "openmeteotests" : [
+      "openmeteo"
+    ]
+  },
+  "testDiscoveryCommands" : {
+
+  },
+  "testEntryPointCommands" : {
+    "/Users/norm/Developer/openmeteo/.build/arm64-apple-macosx/release/openmeteoPackageTests.derived/runner.swift" : {
+      "inputs" : [
+
+      ],
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/norm/Developer/openmeteo/.build/arm64-apple-macosx/release/openmeteoPackageTests.derived/runner.swift"
+        }
+      ]
+    }
+  },
+  "traitConfiguration" : {
+    "default" : {
+
+    }
+  },
+  "writeCommands" : {
+    "/Users/norm/Developer/openmeteo/.build/arm64-apple-macosx/release/openmeteo.build/sources" : {
+      "alwaysOutOfDate" : false,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<sources-file-list>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/norm/Developer/openmeteo/Sources/openmeteo/Config.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/norm/Developer/openmeteo/Sources/openmeteo/main.swift"
+        }
+      ],
+      "outputFilePath" : "/Users/norm/Developer/openmeteo/.build/arm64-apple-macosx/release/openmeteo.build/sources"
+    },
+    "/Users/norm/Developer/openmeteo/.build/arm64-apple-macosx/release/openmeteo.product/Objects.LinkFileList" : {
+      "alwaysOutOfDate" : false,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<link-file-list>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/norm/Developer/openmeteo/.build/arm64-apple-macosx/release/openmeteo.build/Config.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/norm/Developer/openmeteo/.build/arm64-apple-macosx/release/openmeteo.build/main.swift.o"
+        }
+      ],
+      "outputFilePath" : "/Users/norm/Developer/openmeteo/.build/arm64-apple-macosx/release/openmeteo.product/Objects.LinkFileList"
+    },
+    "/Users/norm/Developer/openmeteo/.build/arm64-apple-macosx/release/openmeteoPackageTests.build/sources" : {
+      "alwaysOutOfDate" : false,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<sources-file-list>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/norm/Developer/openmeteo/.build/arm64-apple-macosx/release/openmeteoPackageTests.derived/runner.swift"
+        }
+      ],
+      "outputFilePath" : "/Users/norm/Developer/openmeteo/.build/arm64-apple-macosx/release/openmeteoPackageTests.build/sources"
+    },
+    "/Users/norm/Developer/openmeteo/.build/arm64-apple-macosx/release/openmeteoPackageTests.product/Objects.LinkFileList" : {
+      "alwaysOutOfDate" : false,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<link-file-list>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/norm/Developer/openmeteo/.build/arm64-apple-macosx/release/openmeteo.build/Config.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/norm/Developer/openmeteo/.build/arm64-apple-macosx/release/openmeteo.build/main.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/norm/Developer/openmeteo/.build/arm64-apple-macosx/release/openmeteoPackageTests.build/runner.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/norm/Developer/openmeteo/.build/arm64-apple-macosx/release/openmeteotests.build/ArgParsingTests.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/norm/Developer/openmeteo/.build/arm64-apple-macosx/release/openmeteotests.build/ConfigTests.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/norm/Developer/openmeteo/.build/arm64-apple-macosx/release/openmeteotests.build/GeocoderTests.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/norm/Developer/openmeteo/.build/arm64-apple-macosx/release/openmeteotests.build/WeatherCodeTests.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/norm/Developer/openmeteo/.build/arm64-apple-macosx/release/openmeteotests.build/WeatherFormatterTests.swift.o"
+        }
+      ],
+      "outputFilePath" : "/Users/norm/Developer/openmeteo/.build/arm64-apple-macosx/release/openmeteoPackageTests.product/Objects.LinkFileList"
+    },
+    "/Users/norm/Developer/openmeteo/.build/arm64-apple-macosx/release/openmeteotests.build/sources" : {
+      "alwaysOutOfDate" : false,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<sources-file-list>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/norm/Developer/openmeteo/Tests/openmeteotests/ArgParsingTests.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/norm/Developer/openmeteo/Tests/openmeteotests/ConfigTests.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/norm/Developer/openmeteo/Tests/openmeteotests/GeocoderTests.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/norm/Developer/openmeteo/Tests/openmeteotests/WeatherCodeTests.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/norm/Developer/openmeteo/Tests/openmeteotests/WeatherFormatterTests.swift"
+        }
+      ],
+      "outputFilePath" : "/Users/norm/Developer/openmeteo/.build/arm64-apple-macosx/release/openmeteotests.build/sources"
+    },
+    "/Users/norm/Developer/openmeteo/.build/arm64-apple-macosx/release/swift-version--FE76C4972A19952.txt" : {
+      "alwaysOutOfDate" : true,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<swift-get-version>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Applications/Xcode-26.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc"
+        }
+      ],
+      "outputFilePath" : "/Users/norm/Developer/openmeteo/.build/arm64-apple-macosx/release/swift-version--FE76C4972A19952.txt"
+    }
+  }
+}

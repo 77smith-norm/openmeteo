@@ -1,0 +1,13 @@
+{
+  "": {
+    "dependencies": "/Users/norm/Developer/openmeteo/.build/arm64-apple-macosx/release/openmeteoPackageTests.build/openmeteoPackageTests.d",
+    "object": "/Users/norm/Developer/openmeteo/.build/arm64-apple-macosx/release/openmeteoPackageTests.build/openmeteoPackageTests.o",
+    "swift-dependencies": "/Users/norm/Developer/openmeteo/.build/arm64-apple-macosx/release/openmeteoPackageTests.build/master.swiftdeps"
+  },
+  "/Users/norm/Developer/openmeteo/.build/arm64-apple-macosx/release/openmeteoPackageTests.derived/runner.swift": {
+    "object": "/Users/norm/Developer/openmeteo/.build/arm64-apple-macosx/release/openmeteoPackageTests.build/runner.swift.o",
+    "swiftmodule": "/Users/norm/Developer/openmeteo/.build/arm64-apple-macosx/release/openmeteoPackageTests.build/runner~partial.swiftmodule",
+    "swift-dependencies": "/Users/norm/Developer/openmeteo/.build/arm64-apple-macosx/release/openmeteoPackageTests.build/runner.swiftdeps",
+    "diagnostics": "/Users/norm/Developer/openmeteo/.build/arm64-apple-macosx/release/openmeteoPackageTests.build/runner.dia"
+  }
+}

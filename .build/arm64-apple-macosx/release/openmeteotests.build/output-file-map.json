@@ -1,0 +1,37 @@
+{
+  "": {
+    "dependencies": "/Users/norm/Developer/openmeteo/.build/arm64-apple-macosx/release/openmeteotests.build/openmeteotests.d",
+    "object": "/Users/norm/Developer/openmeteo/.build/arm64-apple-macosx/release/openmeteotests.build/openmeteotests.o",
+    "swift-dependencies": "/Users/norm/Developer/openmeteo/.build/arm64-apple-macosx/release/openmeteotests.build/master.swiftdeps"
+  },
+  "/Users/norm/Developer/openmeteo/Tests/openmeteotests/ArgParsingTests.swift": {
+    "object": "/Users/norm/Developer/openmeteo/.build/arm64-apple-macosx/release/openmeteotests.build/ArgParsingTests.swift.o",
+    "swiftmodule": "/Users/norm/Developer/openmeteo/.build/arm64-apple-macosx/release/openmeteotests.build/ArgParsingTests~partial.swiftmodule",
+    "swift-dependencies": "/Users/norm/Developer/openmeteo/.build/arm64-apple-macosx/release/openmeteotests.build/ArgParsingTests.swiftdeps",
+    "diagnostics": "/Users/norm/Developer/openmeteo/.build/arm64-apple-macosx/release/openmeteotests.build/ArgParsingTests.dia"
+  },
+  "/Users/norm/Developer/openmeteo/Tests/openmeteotests/ConfigTests.swift": {
+    "object": "/Users/norm/Developer/openmeteo/.build/arm64-apple-macosx/release/openmeteotests.build/ConfigTests.swift.o",
+    "swiftmodule": "/Users/norm/Developer/openmeteo/.build/arm64-apple-macosx/release/openmeteotests.build/ConfigTests~partial.swiftmodule",
+    "swift-dependencies": "/Users/norm/Developer/openmeteo/.build/arm64-apple-macosx/release/openmeteotests.build/ConfigTests.swiftdeps",
+    "diagnostics": "/Users/norm/Developer/openmeteo/.build/arm64-apple-macosx/release/openmeteotests.build/ConfigTests.dia"
+  },
+  "/Users/norm/Developer/openmeteo/Tests/openmeteotests/GeocoderTests.swift": {
+    "object": "/Users/norm/Developer/openmeteo/.build/arm64-apple-macosx/release/openmeteotests.build/GeocoderTests.swift.o",
+    "swiftmodule": "/Users/norm/Developer/openmeteo/.build/arm64-apple-macosx/release/openmeteotests.build/GeocoderTests~partial.swiftmodule",
+    "swift-dependencies": "/Users/norm/Developer/openmeteo/.build/arm64-apple-macosx/release/openmeteotests.build/GeocoderTests.swiftdeps",
+    "diagnostics": "/Users/norm/Developer/openmeteo/.build/arm64-apple-macosx/release/openmeteotests.build/GeocoderTests.dia"
+  },
+  "/Users/norm/Developer/openmeteo/Tests/openmeteotests/WeatherCodeTests.swift": {
+    "object": "/Users/norm/Developer/openmeteo/.build/arm64-apple-macosx/release/openmeteotests.build/WeatherCodeTests.swift.o",
+    "swiftmodule": "/Users/norm/Developer/openmeteo/.build/arm64-apple-macosx/release/openmeteotests.build/WeatherCodeTests~partial.swiftmodule",
+    "swift-dependencies": "/Users/norm/Developer/openmeteo/.build/arm64-apple-macosx/release/openmeteotests.build/WeatherCodeTests.swiftdeps",
+    "diagnostics": "/Users/norm/Developer/openmeteo/.build/arm64-apple-macosx/release/openmeteotests.build/WeatherCodeTests.dia"
+  },
+  "/Users/norm/Developer/openmeteo/Tests/openmeteotests/WeatherFormatterTests.swift": {
+    "object": "/Users/norm/Developer/openmeteo/.build/arm64-apple-macosx/release/openmeteotests.build/WeatherFormatterTests.swift.o",
+    "swiftmodule": "/Users/norm/Developer/openmeteo/.build/arm64-apple-macosx/release/openmeteotests.build/WeatherFormatterTests~partial.swiftmodule",
+    "swift-dependencies": "/Users/norm/Developer/openmeteo/.build/arm64-apple-macosx/release/openmeteotests.build/WeatherFormatterTests.swiftdeps",
+    "diagnostics": "/Users/norm/Developer/openmeteo/.build/arm64-apple-macosx/release/openmeteotests.build/WeatherFormatterTests.dia"
+  }
+}

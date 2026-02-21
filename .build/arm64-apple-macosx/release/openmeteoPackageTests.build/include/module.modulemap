@@ -1,0 +1,3 @@
+module openmeteoPackageTests {
+    header "/Users/norm/Developer/openmeteo/.build/arm64-apple-macosx/release/openmeteoPackageTests.build/include/openmeteoPackageTests-Swift.h"
+}
