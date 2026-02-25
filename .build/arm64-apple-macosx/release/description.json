@@ -239,15 +239,11 @@
         },
         {
           "kind" : "file",
-          "name" : "/Users/norm/Developer/openmeteo/Tests/openmeteotests/GeocoderTests.swift"
+          "name" : "/Users/norm/Developer/openmeteo/Tests/openmeteotests/OutputEncodingTests.swift"
         },
         {
           "kind" : "file",
           "name" : "/Users/norm/Developer/openmeteo/Tests/openmeteotests/WeatherCodeTests.swift"
-        },
-        {
-          "kind" : "file",
-          "name" : "/Users/norm/Developer/openmeteo/Tests/openmeteotests/WeatherFormatterTests.swift"
         },
         {
           "kind" : "file",
@@ -268,9 +264,8 @@
       "objects" : [
         "/Users/norm/Developer/openmeteo/.build/arm64-apple-macosx/release/openmeteotests.build/ArgParsingTests.swift.o",
         "/Users/norm/Developer/openmeteo/.build/arm64-apple-macosx/release/openmeteotests.build/ConfigTests.swift.o",
-        "/Users/norm/Developer/openmeteo/.build/arm64-apple-macosx/release/openmeteotests.build/GeocoderTests.swift.o",
-        "/Users/norm/Developer/openmeteo/.build/arm64-apple-macosx/release/openmeteotests.build/WeatherCodeTests.swift.o",
-        "/Users/norm/Developer/openmeteo/.build/arm64-apple-macosx/release/openmeteotests.build/WeatherFormatterTests.swift.o"
+        "/Users/norm/Developer/openmeteo/.build/arm64-apple-macosx/release/openmeteotests.build/OutputEncodingTests.swift.o",
+        "/Users/norm/Developer/openmeteo/.build/arm64-apple-macosx/release/openmeteotests.build/WeatherCodeTests.swift.o"
       ],
       "otherArguments" : [
         "-target",
@@ -338,15 +333,11 @@
         },
         {
           "kind" : "file",
-          "name" : "/Users/norm/Developer/openmeteo/.build/arm64-apple-macosx/release/openmeteotests.build/GeocoderTests.swift.o"
+          "name" : "/Users/norm/Developer/openmeteo/.build/arm64-apple-macosx/release/openmeteotests.build/OutputEncodingTests.swift.o"
         },
         {
           "kind" : "file",
           "name" : "/Users/norm/Developer/openmeteo/.build/arm64-apple-macosx/release/openmeteotests.build/WeatherCodeTests.swift.o"
-        },
-        {
-          "kind" : "file",
-          "name" : "/Users/norm/Developer/openmeteo/.build/arm64-apple-macosx/release/openmeteotests.build/WeatherFormatterTests.swift.o"
         },
         {
           "kind" : "file",
@@ -357,9 +348,8 @@
       "sources" : [
         "/Users/norm/Developer/openmeteo/Tests/openmeteotests/ArgParsingTests.swift",
         "/Users/norm/Developer/openmeteo/Tests/openmeteotests/ConfigTests.swift",
-        "/Users/norm/Developer/openmeteo/Tests/openmeteotests/GeocoderTests.swift",
-        "/Users/norm/Developer/openmeteo/Tests/openmeteotests/WeatherCodeTests.swift",
-        "/Users/norm/Developer/openmeteo/Tests/openmeteotests/WeatherFormatterTests.swift"
+        "/Users/norm/Developer/openmeteo/Tests/openmeteotests/OutputEncodingTests.swift",
+        "/Users/norm/Developer/openmeteo/Tests/openmeteotests/WeatherCodeTests.swift"
       ],
       "tempsPath" : "/Users/norm/Developer/openmeteo/.build/arm64-apple-macosx/release/openmeteotests.build",
       "wholeModuleOptimization" : true
@@ -506,9 +496,8 @@
       "-c",
       "/Users/norm/Developer/openmeteo/Tests/openmeteotests/ArgParsingTests.swift",
       "/Users/norm/Developer/openmeteo/Tests/openmeteotests/ConfigTests.swift",
-      "/Users/norm/Developer/openmeteo/Tests/openmeteotests/GeocoderTests.swift",
+      "/Users/norm/Developer/openmeteo/Tests/openmeteotests/OutputEncodingTests.swift",
       "/Users/norm/Developer/openmeteo/Tests/openmeteotests/WeatherCodeTests.swift",
-      "/Users/norm/Developer/openmeteo/Tests/openmeteotests/WeatherFormatterTests.swift",
       "-I",
       "/Users/norm/Developer/openmeteo/.build/arm64-apple-macosx/release/Modules",
       "-target",
@@ -680,15 +669,11 @@
         },
         {
           "kind" : "file",
-          "name" : "/Users/norm/Developer/openmeteo/.build/arm64-apple-macosx/release/openmeteotests.build/GeocoderTests.swift.o"
+          "name" : "/Users/norm/Developer/openmeteo/.build/arm64-apple-macosx/release/openmeteotests.build/OutputEncodingTests.swift.o"
         },
         {
           "kind" : "file",
           "name" : "/Users/norm/Developer/openmeteo/.build/arm64-apple-macosx/release/openmeteotests.build/WeatherCodeTests.swift.o"
-        },
-        {
-          "kind" : "file",
-          "name" : "/Users/norm/Developer/openmeteo/.build/arm64-apple-macosx/release/openmeteotests.build/WeatherFormatterTests.swift.o"
         }
       ],
       "outputFilePath" : "/Users/norm/Developer/openmeteo/.build/arm64-apple-macosx/release/openmeteoPackageTests.product/Objects.LinkFileList"
@@ -710,15 +695,11 @@
         },
         {
           "kind" : "file",
-          "name" : "/Users/norm/Developer/openmeteo/Tests/openmeteotests/GeocoderTests.swift"
+          "name" : "/Users/norm/Developer/openmeteo/Tests/openmeteotests/OutputEncodingTests.swift"
         },
         {
           "kind" : "file",
           "name" : "/Users/norm/Developer/openmeteo/Tests/openmeteotests/WeatherCodeTests.swift"
-        },
-        {
-          "kind" : "file",
-          "name" : "/Users/norm/Developer/openmeteo/Tests/openmeteotests/WeatherFormatterTests.swift"
         }
       ],
       "outputFilePath" : "/Users/norm/Developer/openmeteo/.build/arm64-apple-macosx/release/openmeteotests.build/sources"
